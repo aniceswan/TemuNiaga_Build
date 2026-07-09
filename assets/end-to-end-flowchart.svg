@@ -1,0 +1,538 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 2200" width="1400" height="2200" role="img" aria-label="TemuNiaga end-to-end system flowchart">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020617"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="2200" fill="url(#bg)"/>
+
+  <!-- TITLE -->
+  <text x="700" y="50" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#f8fafc" text-anchor="middle">TemuNiaga — End-to-End System Flowchart</text>
+  <text x="700" y="78" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#94a3b8" text-anchor="middle">Dari petani melapor panen sampai SHU kembali · 4 aktor · 5 fase · WhatsApp Bot · Voice Bot · B2B Matching · Ledger Transparan</text>
+
+  <!-- ============================================ -->
+  <!-- PHASE 0: DEVOPS / INFRASTRUCTURE             -->
+  <!-- ============================================ -->
+  <g transform="translate(40,110)">
+    <rect x="0" y="0" width="1320" height="120" rx="14" fill="#0b1220" stroke="#a78bfa" stroke-width="1"/>
+    <rect x="0" y="0" width="1320" height="30" rx="14" fill="#4c1d95" opacity="0.6"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#c4b5fd" text-anchor="middle">FASE 0: INFRASTRUKTUR &amp; DEPLOYMENT</text>
+
+    <!-- Vercel -->
+    <g transform="translate(30,45)">
+      <rect x="0" y="0" width="150" height="55" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="75" y="22" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">Vercel (Frontend)</text>
+      <text x="75" y="40" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">React 18 · Tailwind · CDN</text>
+    </g>
+
+    <!-- VM -->
+    <g transform="translate(210,45)">
+      <rect x="0" y="0" width="180" height="55" rx="8" fill="#1e293b" stroke="#22c55e"/>
+      <text x="90" y="22" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#22c55e" text-anchor="middle">VM Ubuntu 22.04 (2vCPU/4GB)</text>
+      <text x="90" y="40" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Node.js 20 · PM2 · PostgreSQL 16</text>
+    </g>
+
+    <!-- GitHub -->
+    <g transform="translate(420,45)">
+      <rect x="0" y="0" width="130" height="55" rx="8" fill="#1e293b" stroke="#64748b"/>
+      <text x="65" y="22" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="middle">GitHub Repo</text>
+      <text x="65" y="40" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Source · CI/CD</text>
+    </g>
+
+    <!-- APIs -->
+    <g transform="translate(580,45)">
+      <rect x="0" y="0" width="200" height="55" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="100" y="22" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">External APIs</text>
+      <text x="100" y="40" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Gemini AI · BPS WebAPI</text>
+    </g>
+
+    <!-- WA Bot -->
+    <g transform="translate(810,45)">
+      <rect x="0" y="0" width="170" height="55" rx="8" fill="#1e293b" stroke="#25d366"/>
+      <text x="85" y="22" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#25d366" text-anchor="middle">WhatsApp Bot (Baileys)</text>
+      <text x="85" y="40" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Scan QR · Pairing</text>
+    </g>
+
+    <!-- Flow arrows -->
+    <g stroke="#475569" stroke-width="1" stroke-dasharray="4 3">
+      <line x1="180" y1="72" x2="210" y2="72"/>
+      <line x1="390" y1="72" x2="420" y2="72"/>
+      <line x1="550" y1="72" x2="580" y2="72"/>
+      <line x1="780" y1="72" x2="810" y2="72"/>
+    </g>
+    <text x="195" y="67" font-size="7" fill="#475569" text-anchor="middle">API</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- PHASE 1: FARMER → PROCUREMENT               -->
+  <!-- ============================================ -->
+  <g transform="translate(40,260)">
+    <rect x="0" y="0" width="1320" height="280" rx="14" fill="#0b1220" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1320" height="30" rx="14" fill="#052e16"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#86efac" text-anchor="middle">FASE 1: PETANI → KOPDES (Procurement)</text>
+
+    <!-- Step 1: Farmer WA -->
+    <g transform="translate(15,50)">
+      <rect x="0" y="0" width="200" height="65" rx="10" fill="#1e293b" stroke="#25d366" stroke-width="1.5"/>
+      <text x="100" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#25d366" text-anchor="middle">1. PETANI LAPOR VIA WA</text>
+      <text x="100" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Kirim: "Kopi 200 kg A"</text>
+      <text x="100" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">WA Bot + Voice Bot</text>
+    </g>
+
+    <line x1="215" y1="82" x2="250" y2="82" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Step 2: AI intent -->
+    <g transform="translate(255,50)">
+      <rect x="0" y="0" width="200" height="65" rx="10" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="100" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#c4b5fd" text-anchor="middle">2. AI PROSES (Gemini + RAG)</text>
+      <text x="100" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Intent: lapor_pasokan</text>
+      <text x="100" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Extract: komoditas + kg + grade</text>
+    </g>
+
+    <line x1="455" y1="82" x2="490" y2="82" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Step 3: stok created -->
+    <g transform="translate(495,50)">
+      <rect x="0" y="0" width="180" height="65" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="90" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#93c5fd" text-anchor="middle">3. STOK TERCATAT</text>
+      <text x="90" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Status: reported</text>
+      <text x="90" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">INSERT stok DB</text>
+    </g>
+
+    <line x1="675" y1="82" x2="710" y2="82" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Step 4: WA reply -->
+    <g transform="translate(715,50)">
+      <rect x="0" y="0" width="180" height="65" rx="10" fill="#1e293b" stroke="#25d366" stroke-width="1.5"/>
+      <text x="90" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#25d366" text-anchor="middle">4. WA REPLY PETANI</text>
+      <text x="90" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">"Tercatat. Harga acuan:</text>
+      <text x="90" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Rp6.900/kg (BPS)"</text>
+    </g>
+
+    <!-- Step 5: Setor fisik -->
+    <g transform="translate(15,140)">
+      <rect x="0" y="0" width="240" height="65" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="120" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fde68a" text-anchor="middle">5. PETANI SETOR FISIK</text>
+      <text x="120" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Antar ke gudang / dijemput</text>
+      <text x="120" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Fisik MANUAL (bukan software)</text>
+    </g>
+
+    <line x1="255" y1="172" x2="295" y2="172" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Step 6: Grading -->
+    <g transform="translate(300,140)">
+      <rect x="0" y="0" width="240" height="65" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>
+      <text x="120" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#dbeafe" text-anchor="middle">6. GRADING MANUAL</text>
+      <text x="120" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Operator input grade + kg aktual</text>
+      <text x="120" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Status: reported → graded</text>
+    </g>
+
+    <line x1="540" y1="172" x2="580" y2="172" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Step 7: Harga acuan -->
+    <g transform="translate(585,140)">
+      <rect x="0" y="0" width="200" height="65" rx="10" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+      <text x="100" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fde68a" text-anchor="middle">7. HARGA ACUAN</text>
+      <text x="100" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">BPS API / Seed Data</text>
+      <text x="100" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Tampil ke petani via WA</text>
+    </g>
+
+    <line x1="785" y1="172" x2="820" y2="172" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Step 8: Petani YA -->
+    <g transform="translate(825,140)">
+      <rect x="0" y="0" width="220" height="65" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/>
+      <text x="110" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#86efac" text-anchor="middle">8. PETANI SETUJU [YA]</text>
+      <text x="110" y="38" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Klik tombol WA / suara</text>
+      <text x="110" y="52" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Status: graded → paid</text>
+    </g>
+
+    <!-- Step 9: Pembayaran -->
+    <g transform="translate(15,230)">
+      <rect x="0" y="0" width="350" height="35" rx="8" fill="#052e16" stroke="#22c55e"/>
+      <text x="175" y="22" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#86efac" text-anchor="middle">9. DIBAYAR: Talangan / Penuh via Simpan-Pinjam · Status: paid → in_warehouse</text>
+    </g>
+
+    <line x1="365" y1="247" x2="400" y2="247" stroke="#22c55e" stroke-width="2"/>
+    <polygon points="400,247 395,244 395,250" fill="#22c55e"/>
+
+    <!-- Fase 2 label -->
+    <g transform="translate(405,230)">
+      <rect x="0" y="0" width="250" height="35" rx="8" fill="#1e3a8a"/>
+      <text x="125" y="22" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#dbeafe" text-anchor="middle">Ke FASE 2: Sales &amp; Matching</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- PHASE 2: SALES & MATCHING                   -->
+  <!-- ============================================ -->
+  <g transform="translate(40,570)">
+    <rect x="0" y="0" width="1320" height="320" rx="14" fill="#0b1220" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1320" height="30" rx="14" fill="#1e3a8a"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#dbeafe" text-anchor="middle">FASE 2: KOPDES → PEMBELI (Sales &amp; Delivery)</text>
+
+    <!-- Sub-fase E: Buyer onboarding -->
+    <g transform="translate(15,50)">
+      <rect x="0" y="0" width="310" height="90" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+      <text x="155" y="18" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#94a3b8" text-anchor="middle">[E] BUYER ONBOARDING</text>
+      <text x="155" y="34" font-family="Segoe UI, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Register → Verify → Login</text>
+      <text x="155" y="50" font-family="Segoe UI, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Seed: PT Indofood, Bulog</text>
+      <g transform="translate(70,62)">
+        <rect x="0" y="0" width="60" height="18" rx="4" fill="#fbbf24" opacity="0.3"/>
+        <text x="30" y="12" font-family="Segoe UI, sans-serif" font-size="8" fill="#fde68a" text-anchor="middle">pending</text>
+        <text x="62" y="12" font-family="Segoe UI, sans-serif" font-size="7" fill="#64748b">→</text>
+        <rect x="72" y="0" width="60" height="18" rx="4" fill="#22c55e" opacity="0.3"/>
+        <text x="102" y="12" font-family="Segoe UI, sans-serif" font-size="8" fill="#86efac" text-anchor="middle">verified</text>
+      </g>
+    </g>
+
+    <line x1="325" y1="95" x2="355" y2="95" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Sub-fase: Buyer post RFQ -->
+    <g transform="translate(360,50)">
+      <rect x="0" y="0" width="310" height="90" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+      <text x="155" y="18" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fde68a" text-anchor="middle">BUYER PASANG RFQ</text>
+      <text x="155" y="34" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Komoditas + Grade Min + MOQ</text>
+      <text x="155" y="50" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">+ Harga Offer + Deadline</text>
+      <g transform="translate(80,62)">
+        <rect x="0" y="0" width="60" height="18" rx="4" fill="#fbbf24" opacity="0.3"/>
+        <text x="30" y="12" font-family="Segoe UI, sans-serif" font-size="8" fill="#fde68a" text-anchor="middle">open</text>
+      </g>
+    </g>
+
+    <line x1="670" y1="95" x2="700" y2="95" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Sub-fase: Algoritma A -->
+    <g transform="translate(705,50)">
+      <rect x="0" y="0" width="300" height="90" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>
+      <text x="150" y="18" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#dbeafe" text-anchor="middle">ALGORITMA A: MATCHING</text>
+      <text x="150" y="34" font-family="Segoe UI, sans-serif" font-size="9" fill="#93c5fd" text-anchor="middle">Filter: komoditas sama + grade ≥ spec</text>
+      <text x="150" y="50" font-family="Segoe UI, sans-serif" font-size="9" fill="#93c5fd" text-anchor="middle">Urut: FIFO + grade → total_kg</text>
+      <text x="150" y="66" font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b" text-anchor="middle">if total ≥ MOQ → generate PO draft</text>
+    </g>
+
+    <!-- PO Row -->
+    <g transform="translate(15,170)">
+      <rect x="0" y="0" width="1320" height="130" rx="10" fill="#0b1220" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="660" y="18" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#dbeafe" text-anchor="middle">[A] PO STATE MACHINE — Purchase Order Digital</text>
+
+      <!-- State boxes -->
+      <g transform="translate(10,32)" font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle">
+        <rect x="0" y="0" width="140" height="45" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <text x="70" y="20" fill="#cbd5e1" font-weight="600">DRAFT</text>
+        <text x="70" y="35" fill="#64748b" font-size="8">System generate</text>
+
+        <text x="150" y="25" fill="#3b82f6" font-weight="600">→ buyer</text>
+
+        <rect x="210" y="0" width="140" height="45" rx="6" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>
+        <text x="280" y="20" fill="#dbeafe" font-weight="600">CONFIRMED</text>
+        <text x="280" y="35" fill="#93c5fd" font-size="8">Buyer [KONFIRMASI]</text>
+
+        <text x="360" y="25" fill="#3b82f6" font-weight="600">→ kopdes</text>
+
+        <rect x="420" y="0" width="140" height="45" rx="6" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="490" y="20" fill="#dbeafe" font-weight="600">IN PREP</text>
+        <text x="490" y="35" fill="#93c5fd" font-size="8">Kopdes [SIAPKAN]</text>
+
+        <text x="570" y="25" fill="#3b82f6" font-weight="600">→ kopdes</text>
+
+        <rect x="630" y="0" width="140" height="45" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+        <text x="700" y="20" fill="#fde68a" font-weight="600">SHIPPED</text>
+        <text x="700" y="35" fill="#fcd34d" font-size="8">Kopdes [KIRIM]</text>
+
+        <text x="780" y="25" fill="#fbbf24" font-weight="600">→ buyer</text>
+
+        <rect x="840" y="0" width="140" height="45" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+        <text x="910" y="20" fill="#bbf7d0" font-weight="600">DELIVERED</text>
+        <text x="910" y="35" fill="#86efac" font-size="8">Buyer [TERIMA]</text>
+
+        <text x="990" y="25" fill="#22c55e" font-weight="600">→ auto</text>
+
+        <rect x="1050" y="0" width="140" height="45" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/>
+        <text x="1120" y="20" fill="#86efac" font-weight="700">COMPLETED</text>
+        <text x="1120" y="35" fill="#4ade80" font-size="8">Escrow release</text>
+      </g>
+
+      <!-- Dispute branch -->
+      <g transform="translate(630,87)" font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle">
+        <line x1="70" y1="0" x2="70" y2="10" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="70" y="24" fill="#ef4444" font-weight="600">buyer [TOLAK]</text>
+        <line x1="70" y1="28" x2="70" y2="35" stroke="#ef4444" stroke-width="1.5"/>
+        <rect x="0" y="35" width="160" height="35" rx="6" fill="#7f1d1a" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="80" y="54" fill="#fca5a5" font-weight="600">DISPUTED</text>
+        <text x="80" y="66" fill="#f87171" font-size="7">Jalur 1: Penyesuaian Harga</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- PHASE 3: LOGISTICS + B2B SETTLEMENT        -->
+  <!-- ============================================ -->
+  <g transform="translate(40,920)">
+    <rect x="0" y="0" width="1320" height="200" rx="14" fill="#0b1220" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1320" height="30" rx="14" fill="#78350f"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#fde68a" text-anchor="middle">FASE 3: LOGISTIK + B2B SETTLEMENT</text>
+
+    <!-- Logistics -->
+    <g transform="translate(15,50)">
+      <rect x="0" y="0" width="420" height="130" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="210" y="20" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fde68a" text-anchor="middle">[B] LOGISTIK &amp; PENGIRIMAN (Opsi 1: Kopdes Antar)</text>
+      <text x="210" y="42" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Kopdes atur: driver + tanggal kirim</text>
+      <text x="210" y="58" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Status: packaging → ready → in_transit</text>
+      <text x="210" y="78" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Buyer lihat status di dashboard</text>
+      <text x="50" y="105" font-family="Segoe UI, sans-serif" font-size="9" fill="#fcd34d">→</text>
+      <text x="70" y="105" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8">Barang sampai</text>
+      <text x="150" y="105" font-family="Segoe UI, sans-serif" font-size="9" fill="#fcd34d">→</text>
+      <text x="170" y="105" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8">[C] Quality Check by Buyer</text>
+      <text x="310" y="105" font-family="Segoe UI, sans-serif" font-size="9" fill="#fcd34d">→</text>
+      <text x="330" y="105" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8">[TERIMA/TOLAK]</text>
+    </g>
+
+    <!-- Settlement -->
+    <g transform="translate(460,50)">
+      <rect x="0" y="0" width="420" height="130" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="210" y="20" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#86efac" text-anchor="middle">SETTLEMENT &amp; PAYMENT FLOW</text>
+      <text x="210" y="42" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">1. Buyer sudah deposit escrow</text>
+      <text x="210" y="58" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">2. QC OK → escrow release → Kopdes</text>
+      <text x="210" y="78" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">3. TemuNiaga fee: 1-2% × deal value</text>
+      <text x="210" y="98" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">4. Biaya logistik dipotong</text>
+      <text x="210" y="114" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">5. Surplus → SHU dihitung</text>
+    </g>
+
+    <!-- Dispute -->
+    <g transform="translate(910,50)">
+      <rect x="0" y="0" width="395" height="130" rx="10" fill="#7f1d1a" stroke="#ef4444" stroke-width="1"/>
+      <text x="197" y="20" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fca5a5" text-anchor="middle">[D] DISPUTE HANDLING (Jalur 1 MVP)</text>
+      <text x="197" y="42" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Buyer TOLAK → isi alasan + foto</text>
+      <text x="197" y="58" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Status: opened → negotiating</text>
+      <text x="197" y="78" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Buyer usul harga baru</text>
+      <text x="197" y="98" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Kopdes [SETUJU] → price_adjusted</text>
+      <text x="197" y="114" font-family="Segoe UI, sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">PO diupdate → completed</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- PHASE 4: SETTLEMENT & SHU                  -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1150)">
+    <rect x="0" y="0" width="1320" height="170" rx="14" fill="#0b1220" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1320" height="30" rx="14" fill="#052e16"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#86efac" text-anchor="middle">FASE 4: SETTLEMENT &amp; SHU (Uang Kembali ke Petani)</text>
+
+    <!-- Kalkulasi SHU -->
+    <g transform="translate(15,50)">
+      <rect x="0" y="0" width="630" height="105" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="315" y="20" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#86efac" text-anchor="middle">KALKULASI SHU PER PERIODE</text>
+      
+      <g font-family="Segoe UI, sans-serif" font-size="9">
+        <text x="20" y="44" fill="#94a3b8">Formula:</text>
+        <text x="20" y="62" fill="#cbd5e1">1. Total Margin = SUM(PO.total_price) - SUM(pembayaran_petani) - SUM(logistik) - SUM(fee_TemuNiaga)</text>
+        <text x="20" y="78" fill="#cbd5e1">2. Surplus = Margin - Bunga 6% - Opex</text>
+        <text x="20" y="94" fill="#cbd5e1">3. SHU = Surplus x 85% | Reserve = Surplus x 15%</text>
+        <text x="20" y="110" fill="#cbd5e1">4. SHU per Petani = SHU x (total_transaksi_petani / total_transaksi_semua)</text>
+      </g>
+    </g>
+
+    <!-- Distribusi -->
+    <g transform="translate(670,50)">
+      <rect x="0" y="0" width="635" height="105" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="317" y="20" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fde68a" text-anchor="middle">DISTRIBUSI &amp; LEDGER TRANSPARAN</text>
+      
+      <g font-family="Segoe UI, sans-serif" font-size="9">
+        <text x="20" y="44" fill="#94a3b8">SHU per petani = pro-rata berdasarkan nilai transaksi (AD/ART)</text>
+        <text x="20" y="62" fill="#cbd5e1">Petani lihat via WA: "SHU Anda Rp2.392.000"</text>
+        <text x="20" y="80" fill="#cbd5e1">Petani bisa lihat di ledger: harga jual lot + potongan biaya</text>
+        <text x="20" y="98" fill="#86efac" font-weight="600">Transparan = anti-korupsi = alasan utama Kopdes tidak runtuh</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- PHASE 5: TECH DETAILS                       -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1350)">
+    <rect x="0" y="0" width="1320" height="160" rx="14" fill="#0b1220" stroke="#a78bfa" stroke-width="1"/>
+    <rect x="0" y="0" width="1320" height="30" rx="14" fill="#4c1d95" opacity="0.6"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#c4b5fd" text-anchor="middle">FASE 5: AI &amp; AUTOMATION</text>
+
+    <!-- AI Pipeline -->
+    <g transform="translate(15,50)">
+      <rect x="0" y="0" width="430" height="95" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="215" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#c4b5fd" text-anchor="middle">AI PIPELINE (Gemini + RAG)</text>
+      <g font-family="Segoe UI, sans-serif" font-size="9">
+        <text x="15" y="40" fill="#94a3b8">Flow: Pesan WA → Gemini Intent Classifier → Extract entity</text>
+        <text x="15" y="55" fill="#94a3b8">→ RAG: query DB (stok, harga, status) → konteks</text>
+        <text x="15" y="70" fill="#94a3b8">→ Gemini format jawaban → [VALIDASI: angka di response = angka di DB?] → OK → reply WA</text>
+        <text x="15" y="85" fill="#64748b">Scope: hanya data own (ledger, harga, status). Luar scope → "hubungi operator"</text>
+      </g>
+    </g>
+
+    <!-- Voice Bot -->
+    <g transform="translate(465,50)">
+      <rect x="0" y="0" width="430" height="95" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="215" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#c4b5fd" text-anchor="middle">VOICE BOT (Roadmap, MVP: video demo)</text>
+      <g font-family="Segoe UI, sans-serif" font-size="9">
+        <text x="15" y="40" fill="#94a3b8">STT: Google Cloud Speech-to-Text (free 60 min/bln)</text>
+        <text x="15" y="55" fill="#94a3b8">→ Intent + RAG (sama dengan WA pipeline)</text>
+        <text x="15" y="70" fill="#94a3b8">→ TTS: Google Cloud Text-to-Speech (free 1jt karakter/bln)</text>
+        <text x="15" y="85" fill="#64748b">Target: petani 60+ tahun yang tidak bisa baca/tulis</text>
+      </g>
+    </g>
+
+    <!-- Price Engine -->
+    <g transform="translate(915,50)">
+      <rect x="0" y="0" width="390" height="95" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="195" y="20" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fde68a" text-anchor="middle">HARGA ACUAN (Producer-Price-First)</text>
+      <g font-family="Segoe UI, sans-serif" font-size="9">
+        <text x="15" y="40" fill="#94a3b8">1. BPS WebAPI (anchor: farmgate, bulanan)</text>
+        <text x="15" y="55" fill="#94a3b8">2. Seed data: gabah Rp6.925, kopi Rp6.900 (demo)</text>
+        <text x="15" y="70" fill="#94a3b8">3. FALLBACK: harga_grosir - biaya_logistik</text>
+        <text x="15" y="85" fill="#64748b">Selalu tampilkan: sumber + tanggal + rentang + (ESTIMASI)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- ACTORS SUMMARY                              -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1540)">
+    <rect x="0" y="0" width="1320" height="90" rx="14" fill="#0b1220" stroke="#334155"/>
+    <text x="660" y="24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">4 AKTOR &amp; ANTARMUKA</text>
+
+    <g transform="translate(30,44)" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">
+      <rect x="0" y="0" width="290" height="35" rx="6" fill="#25d366" opacity="0.2" stroke="#25d366"/>
+      <text x="145" y="22" fill="#4ade80" font-weight="600">Petani: WA Bot (teks + voice) &amp; Web (op tasional)</text>
+    </g>
+    <g transform="translate(350,44)" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">
+      <rect x="0" y="0" width="290" height="35" rx="6" fill="#3b82f6" opacity="0.2" stroke="#3b82f6"/>
+      <text x="145" y="22" fill="#93c5fd" font-weight="600">Kopdes: Dashboard Web (grading, PO, stok, SHU)</text>
+    </g>
+    <g transform="translate(670,44)" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">
+      <rect x="0" y="0" width="290" height="35" rx="6" fill="#fbbf24" opacity="0.2" stroke="#fbbf24"/>
+      <text x="145" y="22" fill="#fde68a" font-weight="600">Buyer: Portal Web (RFQ, PO, QC, bayar)</text>
+    </g>
+    <g transform="translate(990,44)" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">
+      <rect x="0" y="0" width="290" height="35" rx="6" fill="#a78bfa" opacity="0.2" stroke="#a78bfa"/>
+      <text x="145" y="22" fill="#c4b5fd" font-weight="600">Admin: Panel (verify buyer, metrics)</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- DATA LAYER                                  -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1660)">
+    <rect x="0" y="0" width="1320" height="90" rx="14" fill="#0b1220" stroke="#64748b"/>
+    <text x="660" y="24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">DATABASE — 14 TABEL (PostgreSQL 16)</text>
+
+    <g font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle">
+      <rect x="15" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="55" y="54" fill="#cbd5e1">users</text>
+      <text x="55" y="68" fill="#64748b">6 roles</text>
+
+      <rect x="106" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="146" y="54" fill="#cbd5e1">kopdes</text>
+      <text x="146" y="68" fill="#64748b">geo</text>
+
+      <rect x="197" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="237" y="54" fill="#cbd5e1">stok</text>
+      <text x="237" y="68" fill="#64748b">6 states</text>
+
+      <rect x="288" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="328" y="54" fill="#fde68a">rfq</text>
+      <text x="328" y="68" fill="#64748b">4 states</text>
+
+      <rect x="379" y="40" width="80" height="35" rx="4" fill="#1e3a8a" stroke="#3b82f6"/>
+      <text x="419" y="54" fill="#dbeafe">po</text>
+      <text x="419" y="68" fill="#64748b">7+2 states</text>
+
+      <rect x="470" y="40" width="80" height="35" rx="4" fill="#7f1d1a" stroke="#ef4444"/>
+      <text x="510" y="54" fill="#fca5a5">disputes</text>
+      <text x="510" y="68" fill="#64748b">3 states</text>
+
+      <rect x="561" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="601" y="54" fill="#cbd5e1">payments</text>
+      <text x="601" y="68" fill="#64748b">6 types</text>
+
+      <rect x="652" y="40" width="80" height="35" rx="4" fill="#052e16" stroke="#22c55e"/>
+      <text x="692" y="54" fill="#86efac">shu</text>
+      <text x="692" y="68" fill="#64748b">pro-rata</text>
+
+      <rect x="743" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="783" y="54" fill="#cbd5e1">price_cache</text>
+      <text x="783" y="68" fill="#fbbf24">BPS/Bapanas</text>
+
+      <rect x="834" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#25d366"/>
+      <text x="874" y="54" fill="#cbd5e1">wa_sessions</text>
+      <text x="874" y="68" fill="#64748b">Baileys</text>
+
+      <rect x="925" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="965" y="54" fill="#cbd5e1">chat_logs</text>
+      <text x="965" y="68" fill="#64748b">AI train</text>
+
+      <rect x="1016" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="1056" y="54" fill="#cbd5e1">po_items</text>
+      <text x="1056" y="68" fill="#64748b">M:N</text>
+
+      <rect x="1107" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="1147" y="54" fill="#cbd5e1">grades</text>
+      <text x="1147" y="68" fill="#64748b">A/B/C</text>
+
+      <rect x="1198" y="40" width="80" height="35" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="1238" y="54" fill="#cbd5e1">komoditas</text>
+      <text x="1238" y="68" fill="#64748b">4 items</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- API ENDPOINTS                              -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1780)">
+    <rect x="0" y="0" width="1320" height="80" rx="14" fill="#0b1220" stroke="#334155"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">API ENDPOINTS — 35+ Endpoint REST (Express.js + JWT + Zod)</text>
+    <g font-family="Segoe UI, sans-serif" font-size="8" fill="#64748b">
+      <text x="15" y="48">POST /auth/login · /auth/wa-otp · GET /auth/me</text>
+      <text x="15" y="62">POST /users/register · GET /kopdes</text>
+      <text x="15" y="76">POST /stok/report · PUT /stok/:id/grade · PUT /stok/:id/pay · GET /stok · GET /stok/aggregate</text>
+      
+      <text x="460" y="48">POST /rfq · GET /rfq · GET /rfq/:id/matches · PUT /rfq/:id/cancel</text>
+      <text x="460" y="62">POST /po · PUT /po/:id/confirm · /prepare · /ship · /deliver · /complete · /dispute · GET /po/:id</text>
+      <text x="460" y="76">PUT /disputes/:id/negotiate · POST /payments · PUT /payments/:id/complete</text>
+
+      <text x="910" y="48">GET /prices · GET /dashboard/operator · /buyer · /farmer</text>
+      <text x="910" y="62">GET /shu · POST /shu/calculate · POST /wa/webhook · POST /wa/send</text>
+      <text x="910" y="76">GET /admin/users · PUT /admin/users/:id/verify · GET /admin/metrics</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- PROVIDERS SUMMARY                           -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1890)">
+    <rect x="0" y="0" width="1320" height="55" rx="14" fill="#0b1220" stroke="#64748b"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">PROVIDERS — 8 Semua Gratis / Free Tier</text>
+    <g font-family="Segoe UI, sans-serif" font-size="9" fill="#64748b">
+      <text x="20" y="46">Vercel (Frontend) · VM Ubuntu 22.04 2vCPU 4GB 50GB (Backend + PG16) · GitHub (Source)</text>
+      <text x="750" y="46">Gemini API (LLM) · Baileys (WA Bot) · BPS WebAPI · Google Cloud STT/TTS</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- TIMELINE                                    -->
+  <!-- ============================================ -->
+  <g transform="translate(40,1975)">
+    <rect x="0" y="0" width="1320" height="55" rx="14" fill="#0b1220" stroke="#22c55e"/>
+    <text x="660" y="22" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#86efac" text-anchor="middle">MVP BUILD TIMELINE — 32 jam (Setelah Planning Final)</text>
+    <g font-family="Segoe UI, sans-serif" font-size="9" fill="#64748b">
+      <text x="20" y="46">DB + Migrations + Seed (2j) · Auth + Core CRUD (4j) · Stok Procurement (4j) · PO State Machine + Matching (6j)</text>
+      <text x="780" y="46">Dashboard + Frontend (6j) · WA Bot (4j) · Testing + Deploy (2j) · Docs (4j)</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- FOOTER                                     -->
+  <!-- ============================================ -->
+  <g transform="translate(40,2060)">
+    <text x="660" y="20" font-family="Segoe UI, sans-serif" font-size="10" fill="#475569" text-anchor="middle">TemuNiaga — Tema 2: Optimalisasi Potensi Desa Melalui Koperasi — Hackathon Digital Cooperatives Expo 2026</text>
+    <text x="660" y="36" font-family="Segoe UI, sans-serif" font-size="9" fill="#334155" text-anchor="middle">Frontend: Vercel · Backend+DB: VM Ubuntu 22.04 · WA Bot: Baileys · AI: Gemini · Harga: BPS WebAPI + Seed · Status: Planning Final → Ready to Build</text>
+  </g>
+</svg>
