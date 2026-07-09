@@ -14,11 +14,11 @@ export const db = knex({
   },
 });
 
-export async function checkConnection(): Promise<boolean> {
+export async function checkConnection(): Promise<any> {
   try {
-    await db.raw('SELECT 1');
-    return true;
-  } catch {
-    return false;
+    const result = await db.raw('SELECT 1 as ok');
+    return { status: 'connected', db: 'PostgreSQL', result: result.rows[0] };
+  } catch (err: any) {
+    return { status: 'disconnected', error: err.message?.substring(0, 200), db_url: config.DATABASE_URL?.substring(0, 30) + '...' };
   }
 }

@@ -11,8 +11,8 @@ import { checkConnection } from '../config/database';
 export function registerRoutes(app: Express) {
   // Health check
   app.get('/health', async (_req, res) => {
-    const dbOk = await checkConnection();
-    res.json({ status: dbOk ? 'ok' : 'error', db: dbOk ? 'connected' : 'disconnected' });
+    const dbStatus = await checkConnection();
+    res.json({ status: dbStatus.status, db: dbStatus.status, error: (dbStatus as any).error || null });
   });
 
   const api = '/api/v1';
