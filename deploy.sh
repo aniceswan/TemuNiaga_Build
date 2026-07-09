@@ -1,66 +1,85 @@
 #!/bin/bash
-# TemuNiaga — Deploy ke Google Cloud VM (Ubuntu 22.04)
-# Jalankan setelah SSH ke VM
+# ===============================================
+# TEMUNIAGA — Complete Deploy Guide
+# Google Cloud VM / Ubuntu 22.04 / e2-medium
+# ===============================================
+# Copy-paste setiap langkah satu per satu
 
-set -e
+# ==========================================
+# LANGKAH 1: SSH ke VM (dari laptop Anda)
+# ==========================================
+# Buka terminal lokal, lalu:
+gcloud compute ssh temuniaga --zone=asia-southeast2-a
+# ATAU jika VM belum ada nama, buat dulu:
+# gcloud compute instances create temuniaga \
+#   --zone=asia-southeast2-a \
+#   --machine-type=e2-medium \
+#   --image-family=ubuntu-2204-lts \
+#   --image-project=ubuntu-os-cloud \
+#   --boot-disk-size=50GB
 
-echo "=== TemuNiaga Deploy ==="
+# ==========================================
+# LANGKAH 2: Setup server (di dalam VM)
+# ==========================================
+# Setelah SSH masuk, jalankan perintah berikut:
 
-# 1. System updates
-echo "[1/8] Updating system..."
+# Update system
 sudo apt update -y && sudo apt upgrade -y
 
-# 2. Install Node.js 20
-echo "[2/8] Installing Node.js 20..."
+# Install Node.js 20
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
-node -v
-npm -v
+node -v  # harus >= 20
 
-# 3. Install PostgreSQL 16
-echo "[3/8] Installing PostgreSQL 16..."
+# Install PostgreSQL 16
 sudo apt install -y postgresql postgresql-contrib
 sudo systemctl enable postgresql
 sudo systemctl start postgresql
 
-# Setup database
-sudo -u postgres psql -c "CREATE USER temuniaga WITH PASSWORD 'temuniaga';" || true
-sudo -u postgres psql -c "CREATE DATABASE temuniaga OWNER temuniaga;" || true
-sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE temuniaga TO temuniaga;" || true
+# Setup database user
+sudo -u postgres psql -c "CREATE USER temuniaga WITH PASSWORD 'temuniaga';"
+sudo -u postgres psql -c "CREATE DATABASE temuniaga OWNER temuniaga;"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE temuniaga TO temuniaga;"
 
-# 4. Install PM2 + link ke PM2.io
-echo "[4/8] Installing PM2..."
+# Install PM2
 sudo npm install -g pm2
 pm2 link d61yxhrm7daddii 3qxuqy00vkt00fx
 
-# 5. Clone repo
-echo "[5/8] Cloning repository..."
+# ==========================================
+# LANGKAH 3: Clone & deploy app
+# ==========================================
 cd /home
-if [ -d "TemuNiaga" ]; then
-  cd TemuNiaga && git pull
-else
-  git clone https://github.com/aniceswan/TemuNiaga.git
-  cd TemuNiaga
-fi
+git clone https://github.com/aniceswan/TemuNiaga_Build.git
+cd TemuNiaga_Build
 
-# 6. Install dependencies
-echo "[6/8] Installing npm dependencies..."
-npm install --production
+# ISI .env DULU! (edit pakai nano)
+nano .env
+# Minimal isi: GEMINI_API_KEY=...
+# Simpan: Ctrl+O, Enter, Ctrl+X
 
-# 7. Run migrations + seed
-echo "[7/8] Running database migrations..."
-cp .env.example .env 2>/dev/null || true
-# PASTE .env CONTENT HERE BEFORE RUNNING
+# Install & run
+npm install
 npm run migrate
 npm run seed
 
-# 8. Start with PM2
-echo "[8/8] Starting application..."
-pm2 start dist/index.js --name temuniaga --time
+# Start dengan PM2
+pm2 start npm --name temuniaga -- run dev
 pm2 save
-pm2 startup
+pm2 startup  # auto-start saat VM reboot
 
-echo "=== Deploy complete! ==="
-echo "App running on port 3000"
-echo "Check: pm2 status"
-echo "Check: curl http://localhost:3000/health"
+# ==========================================
+# LANGKAH 4: Cek & firewall
+# ==========================================
+# Buka port 3000 di GCloud firewall:
+gcloud compute firewall-rules create temuniaga-3000 \
+  --allow tcp:3000 \
+  --source-ranges 0.0.0.0/0 \
+  --description "TemuNiaga API"
+
+# Cek aplikasi jalan:
+curl http://localhost:3000/health
+# Harus return: {"status":"ok","db":"connected"}
+
+# Akses dari luar:
+# http://[VM-EXTERNAL-IP]:3000/health
+# VM IP bisa dicek dengan: curl ifconfig.me
